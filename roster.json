@@ -264,6 +264,16 @@
     ],
     "_portal_notifications": [
       {
+        "id": "n_1796004755912_0_58oz93",
+        "createdAt": "2026-11-30T02:12:35.912Z",
+        "title": "Nidhi Taku roster changed",
+        "message": "Nidhi Taku shift/status changed on 30/11/26 from 06:00 AM - 03:00 PM to SL.",
+        "type": "employee",
+        "month": "November",
+        "week": 5,
+        "employee": "Nidhi Taku"
+      },
+      {
         "id": "n_1795512098390_2_r090ql",
         "createdAt": "2026-11-24T09:21:38.390Z",
         "title": "Preethi P roster changed",
@@ -1248,16 +1258,6 @@
         "createdAt": "2026-09-30T05:22:25.885Z",
         "title": "Manisha Kumari roster changed",
         "message": "Manisha Kumari shift/status changed on 29/10/26 from 06:00 AM - 03:00 PM to WO.",
-        "type": "employee",
-        "month": "October",
-        "week": 4,
-        "employee": "Manisha Kumari"
-      },
-      {
-        "id": "n_1790745745885_41_kl888t",
-        "createdAt": "2026-09-30T05:22:25.885Z",
-        "title": "Manisha Kumari roster changed",
-        "message": "Manisha Kumari shift/status changed on 28/10/26 from 06:00 AM - 03:00 PM to WO.",
         "type": "employee",
         "month": "October",
         "week": 4,
@@ -5447,7 +5447,7 @@
         "default_end": "05:00 PM",
         "days_office": "Mon/Tue/Wed/Thu/Fri",
         "shifts": {
-          "Monday": "06:00 AM - 03:00 PM",
+          "Monday": "SL",
           "Tuesday": "06:00 AM - 03:00 PM",
           "Wednesday": "06:00 AM - 03:00 PM",
           "Thursday": "06:00 AM - 03:00 PM",
@@ -5527,7 +5527,7 @@
       "Sunday": "Prathvi Shetty"
     },
     "total_headcount_6am": [
-      4,
+      3,
       5,
       5,
       5,
