@@ -264,6 +264,26 @@
     ],
     "_portal_notifications": [
       {
+        "id": "n_1796351524865_1_y9totr",
+        "createdAt": "2026-12-04T02:32:04.865Z",
+        "title": "Manisha Kumari roster changed",
+        "message": "Manisha Kumari shift/status changed on 12/04/26 from 08:00 AM - 05:00 PM to SL.",
+        "type": "employee",
+        "month": "November",
+        "week": 5,
+        "employee": "Manisha Kumari"
+      },
+      {
+        "id": "n_1796351524865_0_945w30",
+        "createdAt": "2026-12-04T02:32:04.865Z",
+        "title": "Manisha Kumari roster changed",
+        "message": "Manisha Kumari shift/status changed on 12/03/26 from 08:00 AM - 05:00 PM to 08:00 AM (2nd Half Off).",
+        "type": "employee",
+        "month": "November",
+        "week": 5,
+        "employee": "Manisha Kumari"
+      },
+      {
         "id": "n_1796004755912_0_58oz93",
         "createdAt": "2026-11-30T02:12:35.912Z",
         "title": "Nidhi Taku roster changed",
@@ -1242,26 +1262,6 @@
         "month": "October",
         "week": 1,
         "employee": "Sanjay Kumar"
-      },
-      {
-        "id": "n_1790745745885_43_mfizrc",
-        "createdAt": "2026-09-30T05:22:25.885Z",
-        "title": "Manisha Kumari roster changed",
-        "message": "Manisha Kumari shift/status changed on 30/10/26 from 06:00 AM - 03:00 PM to WO.",
-        "type": "employee",
-        "month": "October",
-        "week": 4,
-        "employee": "Manisha Kumari"
-      },
-      {
-        "id": "n_1790745745885_42_x788en",
-        "createdAt": "2026-09-30T05:22:25.885Z",
-        "title": "Manisha Kumari roster changed",
-        "message": "Manisha Kumari shift/status changed on 29/10/26 from 06:00 AM - 03:00 PM to WO.",
-        "type": "employee",
-        "month": "October",
-        "week": 4,
-        "employee": "Manisha Kumari"
       }
     ],
     "_user_credentials": {
@@ -5467,8 +5467,8 @@
           "Monday": "08:00 AM - 05:00 PM",
           "Tuesday": "08:00 AM - 05:00 PM",
           "Wednesday": "08:00 AM - 05:00 PM",
-          "Thursday": "08:00 AM - 05:00 PM",
-          "Friday": "08:00 AM - 05:00 PM",
+          "Thursday": "08:00 AM (2nd Half Off)",
+          "Friday": "SL",
           "Saturday": "WO",
           "Sunday": "WO"
         }
@@ -5540,7 +5540,7 @@
       2,
       2,
       2,
-      2,
+      1,
       0,
       0
     ],
