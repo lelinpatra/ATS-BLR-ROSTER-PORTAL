@@ -5707,6 +5707,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
             // Do not block authentication/UI on a remote roster request.
             // The portal was initialized from the embedded corrected roster at DOM ready.
             try {
+                // The embedded roster may not yet contain the latest month.
+                // Once the published roster has loaded, recalculate the default
+                // period so the portal opens on today's roster after refresh/login.
+                const refreshedPeriod = detectCurrentPeriod();
+                currentMonth = refreshedPeriod.month;
+                currentWeekNum = refreshedPeriod.week_num;
+                individualMonthFilter = refreshedPeriod.month;
+
+                const portalSubhead = document.getElementById('portalSubhead');
+                if (portalSubhead) {
+                    portalSubhead.innerText = `${currentMonth} ${new Date().getFullYear()} • Live Interactive Schedule`;
+                }
+
                 updateMonthDropdown();
                 updateWeekOptions();
                 renderView();
