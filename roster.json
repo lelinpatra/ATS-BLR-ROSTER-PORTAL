@@ -264,6 +264,26 @@
     ],
     "_portal_notifications": [
       {
+        "id": "n_1796760775814_1_ursfxj",
+        "createdAt": "2026-12-08T20:12:55.814Z",
+        "title": "Rupesh C P roster changed",
+        "message": "Rupesh C P shift/status changed on 12/09/26 from 10:00 AM - 07:00 PM to SL.",
+        "type": "employee",
+        "month": "December",
+        "week": 1,
+        "employee": "Rupesh C P"
+      },
+      {
+        "id": "n_1796760775814_0_4ijuiy",
+        "createdAt": "2026-12-08T20:12:55.814Z",
+        "title": "Rupesh C P roster changed",
+        "message": "Rupesh C P shift/status changed on 12/08/26 from 10:00 AM - 07:00 PM to SL.",
+        "type": "employee",
+        "month": "December",
+        "week": 1,
+        "employee": "Rupesh C P"
+      },
+      {
         "id": "n_1796351524865_1_y9totr",
         "createdAt": "2026-12-04T02:32:04.865Z",
         "title": "Manisha Kumari roster changed",
@@ -1242,26 +1262,6 @@
         "month": "October",
         "week": 1,
         "employee": "Srinivas Reddy"
-      },
-      {
-        "id": "n_1790754549529_0_xgk1kg",
-        "createdAt": "2026-09-30T07:49:09.529Z",
-        "title": "Srinivas Reddy roster changed",
-        "message": "Srinivas Reddy shift/status changed on 10/05/26 from WO to 10:00 AM - 07:00 PM.",
-        "type": "employee",
-        "month": "October",
-        "week": 1,
-        "employee": "Srinivas Reddy"
-      },
-      {
-        "id": "n_1790750461307_0_nkhmu8",
-        "createdAt": "2026-09-30T06:41:01.307Z",
-        "title": "Sanjay Kumar roster changed",
-        "message": "Sanjay Kumar shift/status changed on 10/07/26 from 12:00 PM - 09:00 PM to 11:00 AM - 08:00 PM.",
-        "type": "employee",
-        "month": "October",
-        "week": 1,
-        "employee": "Sanjay Kumar"
       }
     ],
     "_user_credentials": {
@@ -5662,8 +5662,8 @@
         "days_office": "Mon/Tue/Wed/Thu/Fri",
         "shifts": {
           "Monday": "WO",
-          "Tuesday": "10:00 AM - 07:00 PM",
-          "Wednesday": "10:00 AM - 07:00 PM",
+          "Tuesday": "SL",
+          "Wednesday": "SL",
           "Thursday": "WO",
           "Friday": "10:00 AM - 07:00 PM",
           "Saturday": "10:00 AM - 07:00 PM",
@@ -5798,8 +5798,8 @@
     ],
     "total_headcount_10am": [
       3,
-      4,
-      4,
+      3,
+      3,
       3,
       3,
       1,
