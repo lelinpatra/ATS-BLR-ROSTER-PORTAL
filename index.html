@@ -1367,7 +1367,7 @@
 </style>
 
 <style id="ats-theme-system">
-/* ===== ATS BLR 10-theme system ===== */
+/* ===== ATS BLR theme system ===== */
 :root{--theme-bg:#cbd5e1;--theme-surface:#fff;--theme-surface2:#f8fafc;--theme-text:#0f172a;--theme-muted:#64748b;--theme-primary:#4f46e5;--theme-accent:#f59e0b;--theme-border:#cbd5e1;--theme-header:#020617;--theme-card-shadow:0 10px 25px -3px rgba(15,23,42,.12);--theme-radius:14px}
 body.ats-theme-active{background-color:var(--theme-bg)!important;color:var(--theme-text)!important;transition:background-color .25s,color .25s}
 body.ats-theme-active header{background-color:var(--theme-header)!important}
@@ -8649,6 +8649,7 @@ body.ats-cinematic-active #mainDisplayArea .rounded-2xl:hover{transform:translat
   {id:'mint',name:'Mint',desc:'Soft teal modern interface',bg:'#e8faf7',surface:'#ffffff',surface2:'#f0fdfa',text:'#134e4a',muted:'#5f7f7b',primary:'#0f766e',accent:'#f97316',border:'#b7ebe4',header:'#134e4a'},
   {id:'rose',name:'Rose',desc:'Elegant rose enterprise theme',bg:'#fff0f4',surface:'#ffffff',surface2:'#fff7f9',text:'#4a1023',muted:'#8b6070',primary:'#be185d',accent:'#f59e0b',border:'#f3bfd2',header:'#4a1023'},
   {id:'terminal',name:'Terminal',desc:'High-contrast operations console',bg:'#07110b',surface:'#0b1a10',surface2:'#102217',text:'#dcfce7',muted:'#86efac',primary:'#22c55e',accent:'#facc15',border:'#166534',header:'#020a05'},
+  {id:'sabre',name:'Sabre Black & Orange',desc:'Black glass with vibrant Sabre orange accents',bg:'#0b0b0c',surface:'rgba(30,27,25,.82)',surface2:'rgba(19,18,17,.88)',text:'#f7f4f1',muted:'#b8aaa0',primary:'#ff6a00',accent:'#ff8a1f',border:'rgba(255,106,0,.38)',header:'rgba(3,3,3,.94)'},
  ];
  const CINEMATIC_WALLPAPERS={
  };
@@ -9467,6 +9468,8 @@ body:not(.ats-theme-active) #cloudContainer .bg-cloud{opacity:.72!important}
   }
 </style>
 
+
+
 </body>
 </html>
 
@@ -9996,5 +9999,164 @@ body.ats-cinematic-active #mainDisplayArea textarea{background:rgba(2,6,14,.84)!
   body.ats-cinematic-active #mainDisplayArea{border-radius:14px!important;padding:7px!important}
   body.ats-cinematic-active #mainDisplayArea table{border-radius:10px!important}
   body.ats-cinematic-active #mainDisplayArea table thead th{font-size:.72rem!important}
+}
+</style>
+
+<style id="ats-sabre-black-orange-glass-theme">
+/* Sabre Black & Orange glass theme. Login styling is intentionally excluded. */
+body[data-theme="sabre"].ats-theme-active{background:radial-gradient(ellipse at 12% 8%,rgba(255,106,0,.13),transparent 34%),radial-gradient(ellipse at 88% 78%,rgba(255,138,31,.09),transparent 38%),linear-gradient(145deg,#090909 0%,#171412 52%,#090909 100%)!important;color:#f7f4f1!important}
+body[data-theme="sabre"].ats-theme-active header{background:rgba(3,3,3,.88)!important;border-bottom:1px solid rgba(255,106,0,.42)!important;box-shadow:0 10px 35px rgba(0,0,0,.42),0 1px 0 rgba(255,106,0,.16)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important}
+body[data-theme="sabre"].ats-theme-active .card-3d,body[data-theme="sabre"].ats-theme-active .table-3d{background:linear-gradient(145deg,rgba(39,35,32,.82),rgba(17,16,15,.78))!important;border:1px solid rgba(255,126,35,.24)!important;border-bottom:2px solid rgba(255,106,0,.52)!important;box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.09),0 0 22px rgba(255,106,0,.045)!important;backdrop-filter:blur(18px) saturate(135%)!important;-webkit-backdrop-filter:blur(18px) saturate(135%)!important}
+body[data-theme="sabre"].ats-theme-active .bg-white,body[data-theme="sabre"].ats-theme-active .bg-white\/90,body[data-theme="sabre"].ats-theme-active .bg-white\/95{background:rgba(31,28,26,.78)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
+body[data-theme="sabre"].ats-theme-active .bg-slate-50,body[data-theme="sabre"].ats-theme-active .bg-slate-100,body[data-theme="sabre"].ats-theme-active .bg-gray-50,body[data-theme="sabre"].ats-theme-active .bg-gray-100{background:rgba(18,17,16,.72)!important}
+body[data-theme="sabre"].ats-theme-active .tab-3d{color:#d8cec7!important;background:rgba(25,23,22,.72)!important;border:1px solid rgba(255,255,255,.10)!important;border-bottom:2px solid rgba(255,106,0,.30)!important;backdrop-filter:blur(12px)!important}
+body[data-theme="sabre"].ats-theme-active .tab-3d.active,body[data-theme="sabre"].ats-theme-active .tab-btn.active{color:#fff!important;background:linear-gradient(135deg,#ff7a18,#e65300)!important;border-color:rgba(255,166,91,.75)!important;box-shadow:0 7px 22px rgba(255,106,0,.24),inset 0 1px 0 rgba(255,255,255,.25)!important}
+body[data-theme="sabre"].ats-theme-active button.bg-indigo-600,body[data-theme="sabre"].ats-theme-active .bg-indigo-600,body[data-theme="sabre"].ats-theme-active button.bg-blue-600{background:linear-gradient(135deg,#ff7a18,#e65300)!important;color:#fff!important;border-color:rgba(255,174,112,.5)!important;box-shadow:0 6px 18px rgba(255,106,0,.22),inset 0 1px 0 rgba(255,255,255,.22)!important}
+body[data-theme="sabre"].ats-theme-active .text-indigo-600,body[data-theme="sabre"].ats-theme-active .text-amber-500,body[data-theme="sabre"].ats-theme-active .text-amber-600{color:#ff8a1f!important}
+body[data-theme="sabre"].ats-theme-active input,body[data-theme="sabre"].ats-theme-active select,body[data-theme="sabre"].ats-theme-active textarea{background:rgba(12,12,12,.78)!important;color:#f7f4f1!important;border-color:rgba(255,126,35,.34)!important;backdrop-filter:blur(12px)!important}
+body[data-theme="sabre"].ats-theme-active input:focus,body[data-theme="sabre"].ats-theme-active select:focus,body[data-theme="sabre"].ats-theme-active textarea:focus{border-color:#ff7a18!important;box-shadow:0 0 0 3px rgba(255,106,0,.16)!important}
+body[data-theme="sabre"].ats-theme-active #userProfileBtn{background:rgba(28,25,23,.82)!important;border-color:rgba(255,106,0,.35)!important;backdrop-filter:blur(14px)!important}
+body[data-theme="sabre"].ats-theme-active .clock-futuristic-3d{border-color:rgba(255,106,0,.48)!important;box-shadow:0 12px 30px rgba(0,0,0,.42),0 0 18px rgba(255,106,0,.10),inset 0 1px 0 rgba(255,255,255,.12)!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea table th{background:rgba(255,106,0,.14)!important;color:#fff1e6!important;border-color:rgba(255,106,0,.24)!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea table td{border-color:rgba(255,255,255,.08)!important}
+body[data-theme="sabre"].ats-theme-active .theme-option{background:rgba(25,23,22,.94)!important;color:#f7f4f1!important;border-color:rgba(255,126,35,.30)!important}
+body[data-theme="sabre"].ats-theme-active .theme-option.selected{border-color:#ff7a18!important;box-shadow:0 0 0 3px rgba(255,106,0,.18)!important}
+body[data-theme="sabre"].ats-theme-active .world-time-panel{background:linear-gradient(145deg,rgba(38,33,29,.96),rgba(12,12,12,.96))!important;border-color:rgba(255,106,0,.38)!important;backdrop-filter:blur(22px)!important}
+body[data-theme="sabre"].ats-theme-active .world-time-title,body[data-theme="sabre"].ats-theme-active .world-time-city,body[data-theme="sabre"].ats-theme-active .world-time-value{color:#fff4ec!important}
+body[data-theme="sabre"].ats-theme-active .world-time-compare-card{background:linear-gradient(145deg,rgba(54,44,37,.90),rgba(22,20,19,.92))!important;border-color:rgba(255,126,35,.26)!important}
+body[data-theme="sabre"].ats-theme-active .world-time-add{color:#ff9b50!important;border-color:rgba(255,106,0,.45)!important}
+body[data-theme="sabre"].ats-theme-active .bg-cloud{opacity:.30!important;background:linear-gradient(180deg,rgba(255,190,145,.54),rgba(95,58,37,.34))!important}
+body[data-theme="sabre"].ats-theme-active .challenge-day-col{background:rgba(127,29,29,.30)!important}
+body[data-theme="sabre"].ats-theme-active .challenge-day-header{background:linear-gradient(180deg,#7f1d1d,#991b1b)!important}
+@media(prefers-reduced-transparency:reduce){body[data-theme="sabre"].ats-theme-active .card-3d,body[data-theme="sabre"].ats-theme-active .table-3d,body[data-theme="sabre"].ats-theme-active header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+
+/* Refined Sabre accents: black-to-orange active tabs and high-contrast holiday calendar. */
+body[data-theme="sabre"].ats-theme-active #tabWeekly.active,
+body[data-theme="sabre"].ats-theme-active #tabIndividual.active{
+  color:#fff!important;
+  background:linear-gradient(105deg,#090909 0%,#21140d 34%,#8f3607 68%,#ff6a00 100%)!important;
+  border:1px solid rgba(255,145,70,.72)!important;
+  border-bottom:2px solid #ff8a1f!important;
+  box-shadow:0 8px 24px rgba(255,106,0,.23),inset 0 1px 0 rgba(255,255,255,.16)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.5)!important;
+}
+body[data-theme="sabre"].ats-theme-active #tabWeekly.active svg,
+body[data-theme="sabre"].ats-theme-active #tabIndividual.active svg{color:#fff!important;stroke:#fff!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card{
+  background:linear-gradient(145deg,rgba(35,30,27,.94),rgba(12,12,12,.94))!important;
+  border:1px solid rgba(255,126,35,.34)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06)!important;
+  backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card>div:first-child{
+  background:linear-gradient(100deg,rgba(5,5,5,.98) 0%,rgba(40,23,13,.96) 55%,rgba(117,48,8,.94) 100%)!important;
+  border-bottom:1px solid rgba(255,106,0,.38)!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card h4{color:#fff4ec!important;text-shadow:0 1px 2px #000!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card>div:first-child span{
+  color:#ffb274!important;background:rgba(8,8,8,.72)!important;border:1px solid rgba(255,138,31,.42)!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item{
+  border-color:transparent!important;background:rgba(255,255,255,.018)!important;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item:hover{
+  background:linear-gradient(100deg,rgba(7,7,7,.98),rgba(75,34,12,.94))!important;
+  border-color:rgba(255,138,31,.56)!important;box-shadow:inset 3px 0 0 #ff6a00,0 5px 16px rgba(0,0,0,.24)!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-date-badge{
+  background:linear-gradient(145deg,#090909,#302016)!important;border:1px solid rgba(255,138,31,.52)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-date-badge span:first-child{color:#ffb274!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-date-badge span:last-child{color:#fff!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item .text-slate-900{color:#fff4ec!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item .text-slate-400{color:#ffad70!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card .text-slate-500{color:#e2c7b4!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-calendar-grid .bg-white{background:rgba(25,21,18,.82)!important}
+
+</style>
+
+<style id="ats-sabre-gradient-glass-refinements">
+/* Extend the Sabre black-to-orange gradient to all primary workspace tabs. */
+body[data-theme="sabre"].ats-theme-active #tabWeekly.active,
+body[data-theme="sabre"].ats-theme-active #tabIndividual.active,
+body[data-theme="sabre"].ats-theme-active #tabQM.active,
+body[data-theme="sabre"].ats-theme-active #tabHolidays.active{
+  color:#fff!important;
+  background:linear-gradient(105deg,#080808 0%,#21140d 30%,#71300d 61%,#ff6a00 100%)!important;
+  border:1px solid rgba(255,145,70,.74)!important;
+  border-bottom:2px solid #ff8a1f!important;
+  box-shadow:0 8px 24px rgba(255,106,0,.24),inset 0 1px 0 rgba(255,255,255,.18)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
+}
+body[data-theme="sabre"].ats-theme-active #tabQM.active svg,
+body[data-theme="sabre"].ats-theme-active #tabHolidays.active svg{color:#fff!important;stroke:#fff!important}
+
+/* Sabre Global Holidays total counter. */
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-calendar-grid~*{color:#fff!important}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea span.px-3.py-1.bg-indigo-50.border.border-indigo-200.text-indigo-700{
+  color:#fff!important;
+  background:linear-gradient(105deg,#080808 0%,#29170d 42%,#e85b05 100%)!important;
+  border:1px solid rgba(255,145,70,.65)!important;
+  box-shadow:0 5px 16px rgba(255,106,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+
+/* Individual Profile Total Records counters. */
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .card-3d > .flex.flex-col.sm\:flex-row > span.self-start{
+  color:#fff!important;
+  background:linear-gradient(105deg,#080808 0%,#29170d 42%,#e85b05 100%)!important;
+  border:1px solid rgba(255,145,70,.65)!important;
+  box-shadow:0 5px 16px rgba(255,106,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+
+/* Employee roster: apply the same glass panel treatment as the dashboard charts.
+   Keep the roster table, its headers, rows, and cells on their original styling. */
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){
+  background:linear-gradient(145deg,rgba(39,35,32,.82),rgba(17,16,15,.78))!important;
+  border:1px solid rgba(255,126,35,.24)!important;
+  border-bottom:2px solid rgba(255,106,0,.52)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.09),0 0 22px rgba(255,106,0,.045)!important;
+  backdrop-filter:blur(18px) saturate(135%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+ body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+</style>
+
+
+<style id="ats-sabre-roster-cloud-glass-final">
+/* Match the Daily Shift Coverage Trend glass: let the animated clouds show through
+   the complete roster panel without changing table headers, cells, or shift badges. */
+body[data-theme="sabre"].ats-theme-active #cloudContainer .bg-cloud{
+  opacity:.52!important;
+  filter:drop-shadow(0 12px 22px rgba(255,145,75,.16))!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){
+  background:linear-gradient(145deg,rgba(39,35,32,.54),rgba(17,16,15,.48))!important;
+  border:1px solid rgba(255,126,35,.28)!important;
+  border-bottom:2px solid rgba(255,106,0,.48)!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.10),0 0 22px rgba(255,106,0,.055)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
+  backdrop-filter:blur(18px) saturate(140%)!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table) > .overflow-x-auto,
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table,
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody,
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody tr{
+  background-color:transparent!important;
+}
+/* Preserve the existing day highlights and shift badges; only remove opaque row/cell fills. */
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody td:not(.current-day-col):not(.challenge-day-col){
+  background-color:transparent!important;
+}
+body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody tr:hover{
+  background:rgba(255,106,0,.075)!important;
+}
+@media(prefers-reduced-transparency:reduce){
+  body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    background:rgba(25,22,20,.84)!important;
+  }
 }
 </style>
