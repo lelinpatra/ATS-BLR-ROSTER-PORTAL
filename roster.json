@@ -264,6 +264,36 @@
     ],
     "_portal_notifications": [
       {
+        "id": "n_1797427677674_2_iqhssm",
+        "createdAt": "2026-12-16T13:27:57.674Z",
+        "title": "Rupesh C P roster changed",
+        "message": "Rupesh C P shift/status changed on 16/12/26 from 10:00 AM - 07:00 PM to 11:00 AM - 08:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 2,
+        "employee": "Rupesh C P"
+      },
+      {
+        "id": "n_1797427677674_1_qwzjb1",
+        "createdAt": "2026-12-16T13:27:57.674Z",
+        "title": "Sanjay Kumar roster changed",
+        "message": "Sanjay Kumar shift/status changed on 16/12/26 from 11:00 AM - 08:00 PM to 10:00 AM - 07:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 2,
+        "employee": "Sanjay Kumar"
+      },
+      {
+        "id": "n_1797427677674_0_dk4v70",
+        "createdAt": "2026-12-16T13:27:57.674Z",
+        "title": "Md. Shahbaz roster changed",
+        "message": "Md. Shahbaz shift/status changed on 16/12/26 from 06:00 AM - 03:00 PM to Comp Off.",
+        "type": "employee",
+        "month": "December",
+        "week": 2,
+        "employee": "Md. Shahbaz"
+      },
+      {
         "id": "n_1796760775814_1_ursfxj",
         "createdAt": "2026-12-08T20:12:55.814Z",
         "title": "Rupesh C P roster changed",
@@ -1231,36 +1261,6 @@
         "type": "employee",
         "month": "October",
         "week": 2,
-        "employee": "Srinivas Reddy"
-      },
-      {
-        "id": "n_1790754549529_3_60lcek",
-        "createdAt": "2026-09-30T07:49:09.529Z",
-        "title": "Md. Shahbaz roster changed",
-        "message": "Md. Shahbaz shift/status changed on 10/10/26 from WO to 10:00 AM - 07:00 PM.",
-        "type": "employee",
-        "month": "October",
-        "week": 1,
-        "employee": "Md. Shahbaz"
-      },
-      {
-        "id": "n_1790754549529_2_d270qp",
-        "createdAt": "2026-09-30T07:49:09.529Z",
-        "title": "Md. Shahbaz roster changed",
-        "message": "Md. Shahbaz shift/status changed on 10/05/26 from 10:00 AM - 07:00 PM to WO.",
-        "type": "employee",
-        "month": "October",
-        "week": 1,
-        "employee": "Md. Shahbaz"
-      },
-      {
-        "id": "n_1790754549529_1_i2l09f",
-        "createdAt": "2026-09-30T07:49:09.529Z",
-        "title": "Srinivas Reddy roster changed",
-        "message": "Srinivas Reddy shift/status changed on 10/10/26 from 10:00 AM - 07:00 PM to WO.",
-        "type": "employee",
-        "month": "October",
-        "week": 1,
         "employee": "Srinivas Reddy"
       }
     ],
@@ -5846,7 +5846,7 @@
         "shifts": {
           "Monday": "06:00 AM - 03:00 PM",
           "Tuesday": "06:00 AM - 03:00 PM",
-          "Wednesday": "06:00 AM - 03:00 PM",
+          "Wednesday": "Comp Off",
           "Thursday": "06:00 AM - 03:00 PM",
           "Friday": "WO",
           "Saturday": "WO",
@@ -5863,7 +5863,7 @@
         "shifts": {
           "Monday": "11:00 AM - 08:00 PM",
           "Tuesday": "11:00 AM - 08:00 PM",
-          "Wednesday": "11:00 AM - 08:00 PM",
+          "Wednesday": "10:00 AM - 07:00 PM",
           "Thursday": "11:00 AM - 08:00 PM",
           "Friday": "11:00 AM - 08:00 PM",
           "Saturday": "WO",
@@ -5914,7 +5914,7 @@
         "shifts": {
           "Monday": "10:00 AM - 07:00 PM",
           "Tuesday": "10:00 AM - 07:00 PM",
-          "Wednesday": "10:00 AM - 07:00 PM",
+          "Wednesday": "11:00 AM - 08:00 PM",
           "Thursday": "PTO",
           "Friday": "PTO",
           "Saturday": "WO",
@@ -6034,7 +6034,7 @@
     "total_headcount_6am": [
       4,
       5,
-      5,
+      4,
       4,
       3,
       1,
