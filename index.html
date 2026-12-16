@@ -754,6 +754,7 @@
             min-width: 0;
         }
 
+        #yearSelect,
         #monthSelect,
         #weekSelect {
             max-width: min(42vw, 420px);
@@ -2492,6 +2493,8 @@ body.ats-theme-active #mainDisplayArea .roster-table tbody td:first-child {
 
             <div id="periodNavigator" class="flex flex-wrap items-center gap-3 sm:gap-4">
                 <div class="flex items-center space-x-1.5 sm:space-x-2">
+                    <label for="yearSelect" class="text-[10px] sm:text-xs font-semibold uppercase text-slate-400">Year:</label>
+                    <select id="yearSelect" onchange="onYearChange()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 focus:ring-2 focus:ring-indigo-500 card-3d"></select>
                     <label for="monthSelect" class="text-[10px] sm:text-xs font-semibold uppercase text-slate-400">Month:</label>
                     <select id="monthSelect" onchange="onMonthChange()" class="bg-slate-50 border border-slate-300 text-slate-800 text-xs font-semibold rounded-lg px-2 sm:px-3 py-1 sm:py-1.5 focus:ring-2 focus:ring-indigo-500 card-3d">
                     </select>
@@ -5751,21 +5754,32 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
 
         const WEEKEND_SHIFT_OPTION = "06:30 AM - 03:30 PM";
 
+        function getRosterWeekYear(weekObj) {
+            if (weekObj && Number(weekObj.year)) return Number(weekObj.year);
+            const dates = (weekObj && weekObj.dates) || [];
+            for (const value of dates) {
+                const d = parseExcelDateValue(value);
+                if (d && !isNaN(d.getTime())) return d.getFullYear();
+            }
+            return 2026;
+        }
+
         function detectCurrentPeriod() {
             if (!rawRosterData || rawRosterData.length === 0) {
-                return { month: "September", week_num: 1 };
+                return { month: "September", year: 2026, week_num: 1 };
             }
 
             for (const weekObj of rawRosterData) {
                 if (weekObj.dates && weekObj.dates.includes(TODAY_DATE_STR)) {
-                    return { month: weekObj.month, week_num: weekObj.week_num };
+                    return { month: weekObj.month, year: getRosterWeekYear(weekObj), week_num: weekObj.week_num };
                 }
             }
 
-            return { month: rawRosterData[0].month, week_num: rawRosterData[0].week_num };
+            return { month: rawRosterData[0].month, year: getRosterWeekYear(rawRosterData[0]), week_num: rawRosterData[0].week_num };
         }
 
         let currentMonth = "September";
+        let currentYear = 2026;
         let currentWeekNum = 1;
         let activeCategory = 'weekly';
         let searchQuery = '';
@@ -5792,8 +5806,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
         });
 
         function initializePortal() {
+            (rawRosterData || []).forEach(w => { if (!Number(w.year)) w.year = getRosterWeekYear(w); });
             const period = detectCurrentPeriod();
             currentMonth = period.month;
+            currentYear = Number(period.year) || 2026;
             currentWeekNum = period.week_num;
             individualMonthFilter = period.month;
 
@@ -5806,7 +5822,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
 
             updateMonthDropdown();
             updateWeekOptions();
-            document.getElementById('portalSubhead').innerText = `${currentMonth} 2026 • Live Interactive Schedule`;
+            document.getElementById('portalSubhead').innerText = `${currentMonth} ${currentYear} • Live Interactive Schedule`;
             renderView();
 
             update3DClocks();
@@ -6405,47 +6421,51 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
 
         function updateMonthDropdown() {
             const monthSelect = document.getElementById('monthSelect');
+            const yearSelect = document.getElementById('yearSelect');
             const deleteMonthBtn = document.getElementById('adminDeleteMonthBtn');
             const monthOrder = ['January','February','March','April','May','June','July','August','September','October','November','December'];
-            const availableMonths = [...new Set(rawRosterData.map(w => normalizeMonthName(w.month)).filter(Boolean))]
+            const years = [...new Set(rawRosterData.map(w => getRosterWeekYear(w)))].sort((a,b) => a-b);
+            if (!years.includes(Number(currentYear))) years.push(Number(currentYear));
+            years.sort((a,b) => a-b);
+            yearSelect.innerHTML = '';
+            years.forEach(y => { const opt=document.createElement('option'); opt.value=String(y); opt.textContent=String(y); yearSelect.appendChild(opt); });
+            yearSelect.value=String(currentYear);
+
+            const yearWeeks = rawRosterData.filter(w => getRosterWeekYear(w) === Number(currentYear));
+            const availableMonths = [...new Set(yearWeeks.map(w => normalizeMonthName(w.month)).filter(Boolean))]
                 .sort((a,b) => monthOrder.indexOf(a) - monthOrder.indexOf(b));
-            
             monthSelect.innerHTML = '';
-            
             if (activeCategory === 'individual') {
-                const optAll = document.createElement('option');
-                optAll.value = 'ALL';
-                optAll.textContent = 'All Months';
-                monthSelect.appendChild(optAll);
+                const optAll = document.createElement('option'); optAll.value='ALL'; optAll.textContent='All Months'; monthSelect.appendChild(optAll);
             }
-
-            availableMonths.forEach(m => {
-                const opt = document.createElement('option');
-                opt.value = m;
-                opt.textContent = `${m} 2026`;
-                monthSelect.appendChild(opt);
-            });
-
-            if (activeCategory === 'individual') {
-                monthSelect.value = individualMonthFilter;
-            } else {
-                if (!availableMonths.includes(currentMonth) && availableMonths.length > 0) {
-                    currentMonth = availableMonths[0];
-                }
-                monthSelect.value = currentMonth;
+            availableMonths.forEach(m => { const opt=document.createElement('option'); opt.value=m; opt.textContent=m; monthSelect.appendChild(opt); });
+            if (activeCategory === 'individual' && individualMonthFilter === 'ALL') monthSelect.value='ALL';
+            else {
+                if (!availableMonths.includes(currentMonth) && availableMonths.length) currentMonth=availableMonths[0];
+                monthSelect.value=currentMonth;
+                if (activeCategory === 'individual') individualMonthFilter=currentMonth;
             }
+            if (isAdminMode) deleteMonthBtn.classList.remove('hidden'); else deleteMonthBtn.classList.add('hidden');
+        }
 
-            if (isAdminMode) {
-                deleteMonthBtn.classList.remove('hidden');
-            } else {
-                deleteMonthBtn.classList.add('hidden');
-            }
+        function onYearChange() {
+            currentYear = Number(document.getElementById('yearSelect').value) || currentYear;
+            const months = rawRosterData.filter(w => getRosterWeekYear(w) === currentYear);
+            const monthOrder = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            const available = [...new Set(months.map(w => normalizeMonthName(w.month)))].sort((a,b)=>monthOrder.indexOf(a)-monthOrder.indexOf(b));
+            if (!available.includes(currentMonth)) currentMonth = available[0] || 'January';
+            individualMonthFilter = currentMonth;
+            const weeks = months.filter(w => normalizeMonthName(w.month) === currentMonth).sort((a,b)=>Number(a.week_num)-Number(b.week_num));
+            currentWeekNum = Number(weeks[0]?.week_num) || 1;
+            updateMonthDropdown(); updateWeekOptions();
+            document.getElementById('portalSubhead').innerText = `${currentMonth} ${currentYear} • Live Interactive Schedule`;
+            renderView();
         }
 
         function updateWeekOptions() {
             const weekSelect = document.getElementById('weekSelect');
             const deleteWeekBtn = document.getElementById('adminDeleteWeekBtn');
-            const monthWeeks = rawRosterData.filter(w => w.month === currentMonth).sort((a,b) => a.week_num - b.week_num);
+            const monthWeeks = rawRosterData.filter(w => normalizeMonthName(w.month) === currentMonth && getRosterWeekYear(w) === Number(currentYear)).sort((a,b) => a.week_num - b.week_num);
             
             weekSelect.innerHTML = '';
             if (monthWeeks.length === 0) {
@@ -6500,14 +6520,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                 currentWeekNum = livePeriod.week_num;
             } else {
                 const monthWeeks = rawRosterData
-                    .filter(w => normalizeMonthName(w.month) === currentMonth)
+                    .filter(w => normalizeMonthName(w.month) === currentMonth && getRosterWeekYear(w) === Number(currentYear))
                     .sort((a,b) => Number(a.week_num) - Number(b.week_num));
                 currentWeekNum = monthWeeks.length ? Number(monthWeeks[0].week_num) : 1;
             }
 
             updateMonthDropdown();
             updateWeekOptions();
-            document.getElementById('portalSubhead').innerText = `${currentMonth} 2026 • Live Interactive Schedule`;
+            document.getElementById('portalSubhead').innerText = `${currentMonth} ${currentYear} • Live Interactive Schedule`;
             renderView();
         }
 
@@ -6520,7 +6540,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
         }
 
         function getActiveWeekData() {
-            const targetIndex = rawRosterData.findIndex(w => w.month === currentMonth && w.week_num === currentWeekNum);
+            const targetIndex = rawRosterData.findIndex(w => normalizeMonthName(w.month) === currentMonth && getRosterWeekYear(w) === Number(currentYear) && Number(w.week_num) === Number(currentWeekNum));
             if (targetIndex !== -1) {
                 return rawRosterData[targetIndex];
             }
@@ -6599,20 +6619,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                 REQUIRED_SHIFT_OPTIONS.forEach(requiredShift => {
                     if (!standardOptions.includes(requiredShift)) standardOptions.push(requiredShift);
                 });
-                const dayOptions = isWeekendDay
-                    ? [standardOptions[0], WEEKEND_SHIFT_OPTION, ...standardOptions.slice(1)]
-                    : standardOptions;
+                const sundayShift = day === 'Sunday' && shift === '06:00 AM - 03:00 PM' ? WEEKEND_SHIFT_OPTION : shift;
+                const dayOptions = day === 'Sunday'
+                    ? [WEEKEND_SHIFT_OPTION, ...standardOptions.slice(1)]
+                    : (isWeekendDay ? [standardOptions[0], WEEKEND_SHIFT_OPTION, ...standardOptions.slice(1)] : standardOptions);
 
                 dayOptions.forEach(opt => {
-                    const selected = (shift === opt) ? 'selected' : '';
+                    const selected = (sundayShift === opt) ? 'selected' : '';
                     if (selected) matchFound = true;
                     optionsHtml += `<option value="${opt}" ${selected}>${opt.replace(/Half Off/g, "HO")}</option>`;
                 });
 
                 // HD SL remains a valid roster status for display, but it must never
                 // appear as an Admin shift-selection option.
-                if (!matchFound && shift && shift !== 'HD SL') {
-                    optionsHtml += `<option value="${shift}" selected>${shift}</option>`;
+                if (!matchFound && sundayShift && sundayShift !== 'HD SL') {
+                    optionsHtml += `<option value="${sundayShift}" selected>${sundayShift}</option>`;
                 }
 
                 return `
@@ -6894,7 +6915,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
         function renderIndividualView() {
             const empMap = {};
             rawRosterData.forEach(w => {
-                if (individualMonthFilter !== 'ALL' && w.month !== individualMonthFilter) return;
+                if (getRosterWeekYear(w) !== Number(currentYear) || (individualMonthFilter !== 'ALL' && normalizeMonthName(w.month) !== individualMonthFilter)) return;
                 
                 (w.employees || []).forEach(e => {
                     if(!e.name) return;
@@ -7853,6 +7874,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
 
                     records.push({
                         month,
+                        year: blockAnchor.getFullYear(),
                         week_num: weekNum,
                         dates,
                         sg_id: sgId,
@@ -8016,16 +8038,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                 if(!emp.days_office || emp.days_office === 'No') { if(row.days_office) emp.days_office=row.days_office; }
                 Object.keys(row.shifts||{}).forEach(day => {
                     if(row.shifts[day]!==undefined && String(row.shifts[day]).trim()!=='') emp.shifts[day]=normalizeRosterShiftValue(row.shifts[day]);
+                if (String(emp.shifts.Sunday || '').trim() === '06:00 AM - 03:00 PM') emp.shifts.Sunday = WEEKEND_SHIFT_OPTION;
                 });
             };
 
             (jsonRows||[]).forEach(row => {
                 if(row && row.sg_id && row.week_num && Array.isArray(row.dates)) {
                     const month=normalizeMonthName(row.month), weekNum=Number(row.week_num);
+                    const anchor=(row.dates || []).map(parseExcelDateValue).find(Boolean);
+                    const year=Number(row.year) || (anchor ? anchor.getFullYear() : 2026);
                     if(!month || !weekNum) return;
-                    const key=`${month}_${weekNum}`;
+                    const key=`${year}_${month}_${weekNum}`;
                     if(!structuredMap[key]) structuredMap[key]={
-                        month,week_num:weekNum,dates:row.dates.slice(0,7),employeesMap:{},challenge_dates:[],
+                        month,year,week_num:weekNum,dates:row.dates.slice(0,7),employeesMap:{},challenge_dates:[],
                         qm_staff_6am:{},qm_staff_10am:{}
                     };
                     const item=structuredMap[key];
@@ -8038,13 +8063,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                 const explicitMonth=getRowValue(row,['month','mth'],'') || row.__sheet_month || '';
                 const singleDate=getDateFromRow(row,['date','roster_date','shift_date']);
                 const month=normalizeMonthName(explicitMonth) || (singleDate ? singleDate.toLocaleString('en-US',{month:'long'}) : '');
+                const year=singleDate ? singleDate.getFullYear() : 2026;
                 let weekNum=parseInt(String(getRowValue(row,['week','week_num','weeknum','wk'],'')).replace(/[^0-9]/g,''),10);
                 if(!weekNum) weekNum=inferWeekNumberForDate(singleDate);
                 const sgId=getRowValue(row,['sg_id','sgid','id','emp_id','employee_id','employee id'],'');
                 const name=getRowValue(row,['name','emp_name','employee_name','employee','full_name'],'');
                 if(!month || !weekNum || (!sgId && !name)) return;
-                const key=`${month}_${weekNum}`;
-                if(!structuredMap[key]) structuredMap[key]={month,week_num:weekNum,dates:['','','','','','',''],employeesMap:{},challenge_dates:[],qm_staff_6am:{},qm_staff_10am:{}};
+                const key=`${year}_${month}_${weekNum}`;
+                if(!structuredMap[key]) structuredMap[key]={month,year,week_num:weekNum,dates:['','','','','','',''],employeesMap:{},challenge_dates:[],qm_staff_6am:{},qm_staff_10am:{}};
                 const item=structuredMap[key], dayNames=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
                 dayNames.forEach((day,i)=>{const d=getDateFromRow(row,[`${day.toLowerCase()}_date`,`${day.slice(0,3).toLowerCase()}_date`,`${day.toLowerCase()}date`]);if(d)item.dates[i]=formatDateForRoster(d);});
                 const employee={
@@ -8068,10 +8094,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
             const monthOrder=['January','February','March','April','May','June','July','August','September','October','November','December'];
             return Object.values(structuredMap)
                 .filter(item=>Object.keys(item.employeesMap||{}).length)
-                .sort((a,b)=>(monthOrder.indexOf(a.month)-monthOrder.indexOf(b.month))||(a.week_num-b.week_num))
+                .sort((a,b)=>(Number(a.year)-Number(b.year))||(monthOrder.indexOf(a.month)-monthOrder.indexOf(b.month))||(a.week_num-b.week_num))
                 .map(item=>{
                     const weekObj={
-                        month:item.month,week_num:item.week_num,dates:item.dates,challenge_dates:item.challenge_dates || [],employees:Object.values(item.employeesMap),
+                        month:item.month,year:item.year || ((item.dates || []).map(parseExcelDateValue).find(Boolean) || new Date(2026,0,1)).getFullYear(),week_num:item.week_num,dates:item.dates,challenge_dates:item.challenge_dates || [],employees:Object.values(item.employeesMap),
                         qm_staff_6am:item.qm_staff_6am,qm_staff_10am:item.qm_staff_10am,
                         total_headcount_6am:[0,0,0,0,0,0,0],total_headcount_8am:[0,0,0,0,0,0,0],total_headcount_10am:[0,0,0,0,0,0,0]
                     };
@@ -8146,9 +8172,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                 const weekNum = Number(importedWeek.week_num);
                 if (!month || !Number.isFinite(weekNum)) return;
 
-                let target = merged.find(w => monthName(w.month) === month && Number(w.week_num) === weekNum);
+                const importedYear = Number(importedWeek.year) || getRosterWeekYear(importedWeek);
+                let target = merged.find(w => monthName(w.month) === month && getRosterWeekYear(w) === importedYear && Number(w.week_num) === weekNum);
                 if (!target && Array.isArray(importedWeek.dates) && importedWeek.dates[0]) {
-                    target = merged.find(w => Array.isArray(w.dates) && w.dates[0] === importedWeek.dates[0]);
+                    target = merged.find(w => getRosterWeekYear(w) === importedYear && Array.isArray(w.dates) && w.dates[0] === importedWeek.dates[0]);
                 }
 
                 // If the Month + Week does not yet exist, create it. This is intentional:
@@ -8157,6 +8184,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                 if (!target) {
                     target = {
                         month,
+                        year: importedYear,
                         week_num: weekNum,
                         dates: Array.isArray(importedWeek.dates) ? importedWeek.dates.slice(0,7) : [],
                         employees: [],
@@ -8166,6 +8194,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                     merged.push(target);
                 } else if (Array.isArray(importedWeek.dates) && importedWeek.dates.length === 7) {
                     target.dates = importedWeek.dates.slice(0,7);
+                    target.year = importedYear;
                 }
                 if (Array.isArray(importedWeek.challenge_dates)) {
                     target.challenge_dates = [...new Set(importedWeek.challenge_dates.filter(Boolean))];
@@ -8234,6 +8263,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                             // Never allow a month name to become a shift value.
                             if (/^(January|February|March|April|May|June|July|August|September|October|November|December)$/i.test(value)) return;
                             if (value !== '') emp.shifts[day] = normalizeRosterShiftValue(value);
+                            if (day === 'Sunday' && emp.shifts[day] === '06:00 AM - 03:00 PM') emp.shifts[day] = WEEKEND_SHIFT_OPTION;
                         }
                     });
                 });
@@ -8245,6 +8275,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
             // This affects only the Month/Week roster navigation, never the shift selectors.
             const monthOrder = ['January','February','March','April','May','June','July','August','September','October','November','December'];
             merged.sort((a,b) => {
+                const ay = getRosterWeekYear(a), by = getRosterWeekYear(b);
+                if (ay !== by) return ay - by;
                 const am = monthOrder.indexOf(monthName(a.month));
                 const bm = monthOrder.indexOf(monthName(b.month));
                 if (am !== bm) return am - bm;
@@ -8293,6 +8325,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWorldTimeCompar
                     return (am - bm) || (Number(a.week_num) - Number(b.week_num));
                 })[0];
                 currentMonth = normalizeMonthName(importedTarget.month) || previousMonth;
+                currentYear = getRosterWeekYear(importedTarget);
                 currentWeekNum = Number(importedTarget.week_num) || previousWeek;
             } else {
                 currentMonth = previousMonth;
@@ -8649,7 +8682,6 @@ body.ats-cinematic-active #mainDisplayArea .rounded-2xl:hover{transform:translat
   {id:'mint',name:'Mint',desc:'Soft teal modern interface',bg:'#e8faf7',surface:'#ffffff',surface2:'#f0fdfa',text:'#134e4a',muted:'#5f7f7b',primary:'#0f766e',accent:'#f97316',border:'#b7ebe4',header:'#134e4a'},
   {id:'rose',name:'Rose',desc:'Elegant rose enterprise theme',bg:'#fff0f4',surface:'#ffffff',surface2:'#fff7f9',text:'#4a1023',muted:'#8b6070',primary:'#be185d',accent:'#f59e0b',border:'#f3bfd2',header:'#4a1023'},
   {id:'terminal',name:'Terminal',desc:'High-contrast operations console',bg:'#07110b',surface:'#0b1a10',surface2:'#102217',text:'#dcfce7',muted:'#86efac',primary:'#22c55e',accent:'#facc15',border:'#166534',header:'#020a05'},
-  {id:'sabre',name:'Sabre Black & Orange',desc:'Black glass with vibrant Sabre orange accents',bg:'#0b0b0c',surface:'rgba(30,27,25,.82)',surface2:'rgba(19,18,17,.88)',text:'#f7f4f1',muted:'#b8aaa0',primary:'#ff6a00',accent:'#ff8a1f',border:'rgba(255,106,0,.38)',header:'rgba(3,3,3,.94)'},
  ];
  const CINEMATIC_WALLPAPERS={
  };
@@ -10002,161 +10034,3 @@ body.ats-cinematic-active #mainDisplayArea textarea{background:rgba(2,6,14,.84)!
 }
 </style>
 
-<style id="ats-sabre-black-orange-glass-theme">
-/* Sabre Black & Orange glass theme. Login styling is intentionally excluded. */
-body[data-theme="sabre"].ats-theme-active{background:radial-gradient(ellipse at 12% 8%,rgba(255,106,0,.13),transparent 34%),radial-gradient(ellipse at 88% 78%,rgba(255,138,31,.09),transparent 38%),linear-gradient(145deg,#090909 0%,#171412 52%,#090909 100%)!important;color:#f7f4f1!important}
-body[data-theme="sabre"].ats-theme-active header{background:rgba(3,3,3,.88)!important;border-bottom:1px solid rgba(255,106,0,.42)!important;box-shadow:0 10px 35px rgba(0,0,0,.42),0 1px 0 rgba(255,106,0,.16)!important;backdrop-filter:blur(22px) saturate(145%)!important;-webkit-backdrop-filter:blur(22px) saturate(145%)!important}
-body[data-theme="sabre"].ats-theme-active .card-3d,body[data-theme="sabre"].ats-theme-active .table-3d{background:linear-gradient(145deg,rgba(39,35,32,.82),rgba(17,16,15,.78))!important;border:1px solid rgba(255,126,35,.24)!important;border-bottom:2px solid rgba(255,106,0,.52)!important;box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.09),0 0 22px rgba(255,106,0,.045)!important;backdrop-filter:blur(18px) saturate(135%)!important;-webkit-backdrop-filter:blur(18px) saturate(135%)!important}
-body[data-theme="sabre"].ats-theme-active .bg-white,body[data-theme="sabre"].ats-theme-active .bg-white\/90,body[data-theme="sabre"].ats-theme-active .bg-white\/95{background:rgba(31,28,26,.78)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}
-body[data-theme="sabre"].ats-theme-active .bg-slate-50,body[data-theme="sabre"].ats-theme-active .bg-slate-100,body[data-theme="sabre"].ats-theme-active .bg-gray-50,body[data-theme="sabre"].ats-theme-active .bg-gray-100{background:rgba(18,17,16,.72)!important}
-body[data-theme="sabre"].ats-theme-active .tab-3d{color:#d8cec7!important;background:rgba(25,23,22,.72)!important;border:1px solid rgba(255,255,255,.10)!important;border-bottom:2px solid rgba(255,106,0,.30)!important;backdrop-filter:blur(12px)!important}
-body[data-theme="sabre"].ats-theme-active .tab-3d.active,body[data-theme="sabre"].ats-theme-active .tab-btn.active{color:#fff!important;background:linear-gradient(135deg,#ff7a18,#e65300)!important;border-color:rgba(255,166,91,.75)!important;box-shadow:0 7px 22px rgba(255,106,0,.24),inset 0 1px 0 rgba(255,255,255,.25)!important}
-body[data-theme="sabre"].ats-theme-active button.bg-indigo-600,body[data-theme="sabre"].ats-theme-active .bg-indigo-600,body[data-theme="sabre"].ats-theme-active button.bg-blue-600{background:linear-gradient(135deg,#ff7a18,#e65300)!important;color:#fff!important;border-color:rgba(255,174,112,.5)!important;box-shadow:0 6px 18px rgba(255,106,0,.22),inset 0 1px 0 rgba(255,255,255,.22)!important}
-body[data-theme="sabre"].ats-theme-active .text-indigo-600,body[data-theme="sabre"].ats-theme-active .text-amber-500,body[data-theme="sabre"].ats-theme-active .text-amber-600{color:#ff8a1f!important}
-body[data-theme="sabre"].ats-theme-active input,body[data-theme="sabre"].ats-theme-active select,body[data-theme="sabre"].ats-theme-active textarea{background:rgba(12,12,12,.78)!important;color:#f7f4f1!important;border-color:rgba(255,126,35,.34)!important;backdrop-filter:blur(12px)!important}
-body[data-theme="sabre"].ats-theme-active input:focus,body[data-theme="sabre"].ats-theme-active select:focus,body[data-theme="sabre"].ats-theme-active textarea:focus{border-color:#ff7a18!important;box-shadow:0 0 0 3px rgba(255,106,0,.16)!important}
-body[data-theme="sabre"].ats-theme-active #userProfileBtn{background:rgba(28,25,23,.82)!important;border-color:rgba(255,106,0,.35)!important;backdrop-filter:blur(14px)!important}
-body[data-theme="sabre"].ats-theme-active .clock-futuristic-3d{border-color:rgba(255,106,0,.48)!important;box-shadow:0 12px 30px rgba(0,0,0,.42),0 0 18px rgba(255,106,0,.10),inset 0 1px 0 rgba(255,255,255,.12)!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea table th{background:rgba(255,106,0,.14)!important;color:#fff1e6!important;border-color:rgba(255,106,0,.24)!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea table td{border-color:rgba(255,255,255,.08)!important}
-body[data-theme="sabre"].ats-theme-active .theme-option{background:rgba(25,23,22,.94)!important;color:#f7f4f1!important;border-color:rgba(255,126,35,.30)!important}
-body[data-theme="sabre"].ats-theme-active .theme-option.selected{border-color:#ff7a18!important;box-shadow:0 0 0 3px rgba(255,106,0,.18)!important}
-body[data-theme="sabre"].ats-theme-active .world-time-panel{background:linear-gradient(145deg,rgba(38,33,29,.96),rgba(12,12,12,.96))!important;border-color:rgba(255,106,0,.38)!important;backdrop-filter:blur(22px)!important}
-body[data-theme="sabre"].ats-theme-active .world-time-title,body[data-theme="sabre"].ats-theme-active .world-time-city,body[data-theme="sabre"].ats-theme-active .world-time-value{color:#fff4ec!important}
-body[data-theme="sabre"].ats-theme-active .world-time-compare-card{background:linear-gradient(145deg,rgba(54,44,37,.90),rgba(22,20,19,.92))!important;border-color:rgba(255,126,35,.26)!important}
-body[data-theme="sabre"].ats-theme-active .world-time-add{color:#ff9b50!important;border-color:rgba(255,106,0,.45)!important}
-body[data-theme="sabre"].ats-theme-active .bg-cloud{opacity:.30!important;background:linear-gradient(180deg,rgba(255,190,145,.54),rgba(95,58,37,.34))!important}
-body[data-theme="sabre"].ats-theme-active .challenge-day-col{background:rgba(127,29,29,.30)!important}
-body[data-theme="sabre"].ats-theme-active .challenge-day-header{background:linear-gradient(180deg,#7f1d1d,#991b1b)!important}
-@media(prefers-reduced-transparency:reduce){body[data-theme="sabre"].ats-theme-active .card-3d,body[data-theme="sabre"].ats-theme-active .table-3d,body[data-theme="sabre"].ats-theme-active header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
-
-/* Refined Sabre accents: black-to-orange active tabs and high-contrast holiday calendar. */
-body[data-theme="sabre"].ats-theme-active #tabWeekly.active,
-body[data-theme="sabre"].ats-theme-active #tabIndividual.active{
-  color:#fff!important;
-  background:linear-gradient(105deg,#090909 0%,#21140d 34%,#8f3607 68%,#ff6a00 100%)!important;
-  border:1px solid rgba(255,145,70,.72)!important;
-  border-bottom:2px solid #ff8a1f!important;
-  box-shadow:0 8px 24px rgba(255,106,0,.23),inset 0 1px 0 rgba(255,255,255,.16)!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.5)!important;
-}
-body[data-theme="sabre"].ats-theme-active #tabWeekly.active svg,
-body[data-theme="sabre"].ats-theme-active #tabIndividual.active svg{color:#fff!important;stroke:#fff!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card{
-  background:linear-gradient(145deg,rgba(35,30,27,.94),rgba(12,12,12,.94))!important;
-  border:1px solid rgba(255,126,35,.34)!important;
-  box-shadow:0 12px 28px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.06)!important;
-  backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card>div:first-child{
-  background:linear-gradient(100deg,rgba(5,5,5,.98) 0%,rgba(40,23,13,.96) 55%,rgba(117,48,8,.94) 100%)!important;
-  border-bottom:1px solid rgba(255,106,0,.38)!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card h4{color:#fff4ec!important;text-shadow:0 1px 2px #000!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card>div:first-child span{
-  color:#ffb274!important;background:rgba(8,8,8,.72)!important;border:1px solid rgba(255,138,31,.42)!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item{
-  border-color:transparent!important;background:rgba(255,255,255,.018)!important;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item:hover{
-  background:linear-gradient(100deg,rgba(7,7,7,.98),rgba(75,34,12,.94))!important;
-  border-color:rgba(255,138,31,.56)!important;box-shadow:inset 3px 0 0 #ff6a00,0 5px 16px rgba(0,0,0,.24)!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-date-badge{
-  background:linear-gradient(145deg,#090909,#302016)!important;border:1px solid rgba(255,138,31,.52)!important;
-  box-shadow:0 4px 12px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.08)!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-date-badge span:first-child{color:#ffb274!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-date-badge span:last-child{color:#fff!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item .text-slate-900{color:#fff4ec!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-item .text-slate-400{color:#ffad70!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-month-card .text-slate-500{color:#e2c7b4!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-calendar-grid .bg-white{background:rgba(25,21,18,.82)!important}
-
-</style>
-
-<style id="ats-sabre-gradient-glass-refinements">
-/* Extend the Sabre black-to-orange gradient to all primary workspace tabs. */
-body[data-theme="sabre"].ats-theme-active #tabWeekly.active,
-body[data-theme="sabre"].ats-theme-active #tabIndividual.active,
-body[data-theme="sabre"].ats-theme-active #tabQM.active,
-body[data-theme="sabre"].ats-theme-active #tabHolidays.active{
-  color:#fff!important;
-  background:linear-gradient(105deg,#080808 0%,#21140d 30%,#71300d 61%,#ff6a00 100%)!important;
-  border:1px solid rgba(255,145,70,.74)!important;
-  border-bottom:2px solid #ff8a1f!important;
-  box-shadow:0 8px 24px rgba(255,106,0,.24),inset 0 1px 0 rgba(255,255,255,.18)!important;
-  text-shadow:0 1px 2px rgba(0,0,0,.55)!important;
-}
-body[data-theme="sabre"].ats-theme-active #tabQM.active svg,
-body[data-theme="sabre"].ats-theme-active #tabHolidays.active svg{color:#fff!important;stroke:#fff!important}
-
-/* Sabre Global Holidays total counter. */
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .holiday-calendar-grid~*{color:#fff!important}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea span.px-3.py-1.bg-indigo-50.border.border-indigo-200.text-indigo-700{
-  color:#fff!important;
-  background:linear-gradient(105deg,#080808 0%,#29170d 42%,#e85b05 100%)!important;
-  border:1px solid rgba(255,145,70,.65)!important;
-  box-shadow:0 5px 16px rgba(255,106,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
-}
-
-/* Individual Profile Total Records counters. */
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .card-3d > .flex.flex-col.sm\:flex-row > span.self-start{
-  color:#fff!important;
-  background:linear-gradient(105deg,#080808 0%,#29170d 42%,#e85b05 100%)!important;
-  border:1px solid rgba(255,145,70,.65)!important;
-  box-shadow:0 5px 16px rgba(255,106,0,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
-}
-
-/* Employee roster: apply the same glass panel treatment as the dashboard charts.
-   Keep the roster table, its headers, rows, and cells on their original styling. */
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){
-  background:linear-gradient(145deg,rgba(39,35,32,.82),rgba(17,16,15,.78))!important;
-  border:1px solid rgba(255,126,35,.24)!important;
-  border-bottom:2px solid rgba(255,106,0,.52)!important;
-  box-shadow:0 16px 38px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.09),0 0 22px rgba(255,106,0,.045)!important;
-  backdrop-filter:blur(18px) saturate(135%)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(135%)!important;
-}
-@media(prefers-reduced-transparency:reduce){
- body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-}
-</style>
-
-
-<style id="ats-sabre-roster-cloud-glass-final">
-/* Match the Daily Shift Coverage Trend glass: let the animated clouds show through
-   the complete roster panel without changing table headers, cells, or shift badges. */
-body[data-theme="sabre"].ats-theme-active #cloudContainer .bg-cloud{
-  opacity:.52!important;
-  filter:drop-shadow(0 12px 22px rgba(255,145,75,.16))!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){
-  background:linear-gradient(145deg,rgba(39,35,32,.54),rgba(17,16,15,.48))!important;
-  border:1px solid rgba(255,126,35,.28)!important;
-  border-bottom:2px solid rgba(255,106,0,.48)!important;
-  box-shadow:0 16px 38px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.10),0 0 22px rgba(255,106,0,.055)!important;
-  -webkit-backdrop-filter:blur(18px) saturate(140%)!important;
-  backdrop-filter:blur(18px) saturate(140%)!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table) > .overflow-x-auto,
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table,
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody,
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody tr{
-  background-color:transparent!important;
-}
-/* Preserve the existing day highlights and shift badges; only remove opaque row/cell fills. */
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody td:not(.current-day-col):not(.challenge-day-col){
-  background-color:transparent!important;
-}
-body[data-theme="sabre"].ats-theme-active #mainDisplayArea table.roster-table tbody tr:hover{
-  background:rgba(255,106,0,.075)!important;
-}
-@media(prefers-reduced-transparency:reduce){
-  body[data-theme="sabre"].ats-theme-active #mainDisplayArea .table-3d:has(table.roster-table){
-    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-    background:rgba(25,22,20,.84)!important;
-  }
-}
-</style>
