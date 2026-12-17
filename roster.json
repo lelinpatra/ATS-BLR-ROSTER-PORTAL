@@ -264,6 +264,46 @@
     ],
     "_portal_notifications": [
       {
+        "id": "n_1797495681657_3_asmhkq",
+        "createdAt": "2026-12-17T08:21:21.657Z",
+        "title": "Preethi P roster changed",
+        "message": "Preethi P shift/status changed on 26/12/26 from 06:00 AM - 03:00 PM to WO.",
+        "type": "employee",
+        "month": "December",
+        "week": 3,
+        "employee": "Preethi P"
+      },
+      {
+        "id": "n_1797495681657_2_jfx6gv",
+        "createdAt": "2026-12-17T08:21:21.657Z",
+        "title": "Preethi P roster changed",
+        "message": "Preethi P shift/status changed on 21/12/26 from WO to 06:00 AM - 03:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 3,
+        "employee": "Preethi P"
+      },
+      {
+        "id": "n_1797495681657_1_ih5b0p",
+        "createdAt": "2026-12-17T08:21:21.657Z",
+        "title": "Md. Shahbaz roster changed",
+        "message": "Md. Shahbaz shift/status changed on 26/12/26 from WO to 06:00 AM - 03:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 3,
+        "employee": "Md. Shahbaz"
+      },
+      {
+        "id": "n_1797495681657_0_t4zt66",
+        "createdAt": "2026-12-17T08:21:21.657Z",
+        "title": "Md. Shahbaz roster changed",
+        "message": "Md. Shahbaz shift/status changed on 21/12/26 from 06:00 AM - 03:00 PM to WO.",
+        "type": "employee",
+        "month": "December",
+        "week": 3,
+        "employee": "Md. Shahbaz"
+      },
+      {
         "id": "n_1797480543344_75_xex5eb",
         "createdAt": "2026-12-17T04:09:03.344Z",
         "title": "Bhargav R roster changed",
@@ -1222,46 +1262,6 @@
         "month": "December",
         "week": 2,
         "employee": "Gokul Krishna Lokesh"
-      },
-      {
-        "id": "n_1795503569292_2_vrktbo",
-        "createdAt": "2026-11-24T06:59:29.292Z",
-        "title": "Prathvi Shetty roster changed",
-        "message": "Prathvi Shetty shift/status changed on 12/11/26 from 10:00 AM - 07:00 PM to PTO.",
-        "type": "employee",
-        "month": "December",
-        "week": 1,
-        "employee": "Prathvi Shetty"
-      },
-      {
-        "id": "n_1795503569292_1_8wicf1",
-        "createdAt": "2026-11-24T06:59:29.292Z",
-        "title": "Rupesh C P roster changed",
-        "message": "Rupesh C P shift/status changed on 12/11/26 from WO to 10:00 AM - 07:00 PM.",
-        "type": "employee",
-        "month": "December",
-        "week": 1,
-        "employee": "Rupesh C P"
-      },
-      {
-        "id": "n_1795503569292_0_948rix",
-        "createdAt": "2026-11-24T06:59:29.292Z",
-        "title": "Rupesh C P roster changed",
-        "message": "Rupesh C P shift/status changed on 12/10/26 from 10:00 AM - 07:00 PM to WO.",
-        "type": "employee",
-        "month": "December",
-        "week": 1,
-        "employee": "Rupesh C P"
-      },
-      {
-        "id": "n_1795503112194_0_44m4c7",
-        "createdAt": "2026-11-24T06:51:52.194Z",
-        "title": "Sanjay Kumar roster changed",
-        "message": "Sanjay Kumar shift/status changed on 01/03/27 from 10:00 AM - 07:00 PM to 06:30 AM - 03:30 PM.",
-        "type": "employee",
-        "month": "December",
-        "week": 4,
-        "employee": "Sanjay Kumar"
       }
     ],
     "_user_credentials": {
@@ -6112,12 +6112,12 @@
         "default_end": "03:00 PM",
         "days_office": "Mon/Tue/Wed",
         "shifts": {
-          "Monday": "06:00 AM - 03:00 PM",
+          "Monday": "WO",
           "Tuesday": "06:00 AM - 03:00 PM",
           "Wednesday": "06:00 AM - 03:00 PM",
           "Thursday": "06:00 AM - 03:00 PM",
           "Friday": "05:00 AM - 02:00 PM",
-          "Saturday": "WO",
+          "Saturday": "06:00 AM - 03:00 PM",
           "Sunday": "WO"
         }
       },
@@ -6197,12 +6197,12 @@
         "default_end": "07:00 PM",
         "days_office": "Mon/Tue/Wed/Thu/Fri",
         "shifts": {
-          "Monday": "WO",
+          "Monday": "06:00 AM - 03:00 PM",
           "Tuesday": "06:00 AM - 03:00 PM",
           "Wednesday": "06:00 AM - 03:00 PM",
           "Thursday": "06:00 AM - 03:00 PM",
           "Friday": "WO",
-          "Saturday": "06:00 AM - 03:00 PM",
+          "Saturday": "WO",
           "Sunday": "06:30 AM - 03:30 PM"
         }
       },
