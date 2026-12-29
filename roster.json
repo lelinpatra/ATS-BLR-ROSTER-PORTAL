@@ -264,6 +264,66 @@
     ],
     "_portal_notifications": [
       {
+        "id": "n_1798525599263_5_lm3bes",
+        "createdAt": "2026-12-29T06:26:39.263Z",
+        "title": "Bhargav R roster changed",
+        "message": "Bhargav R shift/status changed on 01/01/27 from 06:00 AM - 03:00 PM to 08:00 AM - 05:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 4,
+        "employee": "Bhargav R"
+      },
+      {
+        "id": "n_1798525599263_4_41alma",
+        "createdAt": "2026-12-29T06:26:39.263Z",
+        "title": "Bhargav R roster changed",
+        "message": "Bhargav R shift/status changed on 31/12/26 from 06:00 AM - 03:00 PM to 08:00 AM - 05:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 4,
+        "employee": "Bhargav R"
+      },
+      {
+        "id": "n_1798525599263_3_zbdpx5",
+        "createdAt": "2026-12-29T06:26:39.263Z",
+        "title": "Bhargav R roster changed",
+        "message": "Bhargav R shift/status changed on 30/12/26 from 06:00 AM - 03:00 PM to 08:00 AM - 05:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 4,
+        "employee": "Bhargav R"
+      },
+      {
+        "id": "n_1798525599263_2_erw2kc",
+        "createdAt": "2026-12-29T06:26:39.263Z",
+        "title": "Manisha Kumari roster changed",
+        "message": "Manisha Kumari shift/status changed on 01/01/27 from 08:00 AM - 05:00 PM to 06:00 AM - 03:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 4,
+        "employee": "Manisha Kumari"
+      },
+      {
+        "id": "n_1798525599263_1_206m8e",
+        "createdAt": "2026-12-29T06:26:39.263Z",
+        "title": "Manisha Kumari roster changed",
+        "message": "Manisha Kumari shift/status changed on 31/12/26 from 08:00 AM - 05:00 PM to 06:00 AM - 03:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 4,
+        "employee": "Manisha Kumari"
+      },
+      {
+        "id": "n_1798525599263_0_iq2mxq",
+        "createdAt": "2026-12-29T06:26:39.263Z",
+        "title": "Manisha Kumari roster changed",
+        "message": "Manisha Kumari shift/status changed on 30/12/26 from 08:00 AM - 05:00 PM to 06:00 AM - 03:00 PM.",
+        "type": "employee",
+        "month": "December",
+        "week": 4,
+        "employee": "Manisha Kumari"
+      },
+      {
         "id": "n_1797495681657_3_asmhkq",
         "createdAt": "2026-12-17T08:21:21.657Z",
         "title": "Preethi P roster changed",
@@ -1202,66 +1262,6 @@
         "month": "December",
         "week": 3,
         "employee": "Manisha Kumari"
-      },
-      {
-        "id": "n_1795503695638_1_m1cp4c",
-        "createdAt": "2026-11-24T07:01:35.638Z",
-        "title": "Manisha Kumari roster changed",
-        "message": "Manisha Kumari shift/status changed on 12/11/26 from PTO to 08:00 AM - 05:00 PM.",
-        "type": "employee",
-        "month": "December",
-        "week": 1,
-        "employee": "Manisha Kumari"
-      },
-      {
-        "id": "n_1795503695638_0_vy2uqq",
-        "createdAt": "2026-11-24T07:01:35.638Z",
-        "title": "Manisha Kumari roster changed",
-        "message": "Manisha Kumari shift/status changed on 12/10/26 from PTO to 08:00 AM - 05:00 PM.",
-        "type": "employee",
-        "month": "December",
-        "week": 1,
-        "employee": "Manisha Kumari"
-      },
-      {
-        "id": "n_1795503569292_6_5rxkyz",
-        "createdAt": "2026-11-24T06:59:29.292Z",
-        "title": "Bhargav R roster changed",
-        "message": "Bhargav R shift/status changed on 18/12/26 from 06:00 AM - 03:00 PM to PTO.",
-        "type": "employee",
-        "month": "December",
-        "week": 2,
-        "employee": "Bhargav R"
-      },
-      {
-        "id": "n_1795503569292_5_m6dlji",
-        "createdAt": "2026-11-24T06:59:29.292Z",
-        "title": "Bhargav R roster changed",
-        "message": "Bhargav R shift/status changed on 17/12/26 from 06:00 AM - 03:00 PM to PTO.",
-        "type": "employee",
-        "month": "December",
-        "week": 2,
-        "employee": "Bhargav R"
-      },
-      {
-        "id": "n_1795503569292_4_9gr12k",
-        "createdAt": "2026-11-24T06:59:29.292Z",
-        "title": "Gokul Krishna Lokesh roster changed",
-        "message": "Gokul Krishna Lokesh shift/status changed on 18/12/26 from PTO to 08:00 AM - 05:00 PM.",
-        "type": "employee",
-        "month": "December",
-        "week": 2,
-        "employee": "Gokul Krishna Lokesh"
-      },
-      {
-        "id": "n_1795503569292_3_9nr26t",
-        "createdAt": "2026-11-24T06:59:29.292Z",
-        "title": "Gokul Krishna Lokesh roster changed",
-        "message": "Gokul Krishna Lokesh shift/status changed on 17/12/26 from PTO to 08:00 AM - 05:00 PM.",
-        "type": "employee",
-        "month": "December",
-        "week": 2,
-        "employee": "Gokul Krishna Lokesh"
       }
     ],
     "_user_credentials": {
@@ -6486,9 +6486,9 @@
         "shifts": {
           "Monday": "YEB",
           "Tuesday": "YEB",
-          "Wednesday": "08:00 AM - 05:00 PM",
-          "Thursday": "08:00 AM - 05:00 PM",
-          "Friday": "08:00 AM - 05:00 PM",
+          "Wednesday": "06:00 AM - 03:00 PM",
+          "Thursday": "06:00 AM - 03:00 PM",
+          "Friday": "06:00 AM - 03:00 PM",
           "Saturday": "WO",
           "Sunday": "WO"
         }
@@ -6503,9 +6503,9 @@
         "shifts": {
           "Monday": "YEB",
           "Tuesday": "YEB",
-          "Wednesday": "06:00 AM - 03:00 PM",
-          "Thursday": "06:00 AM - 03:00 PM",
-          "Friday": "06:00 AM - 03:00 PM",
+          "Wednesday": "08:00 AM - 05:00 PM",
+          "Thursday": "08:00 AM - 05:00 PM",
+          "Friday": "08:00 AM - 05:00 PM",
           "Saturday": "WO",
           "Sunday": "WO"
         }
